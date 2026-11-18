@@ -8,7 +8,7 @@ import 'kv_key.dart';
 /// compile time. For example, `watch` operations are only exposed when the
 /// adapter implements the watch contract.
 final class KeyValue<TAdapter extends KvAdapter<dynamic>> {
-  const KeyValue(this.adapter);
+  const new(this.adapter);
 
   /// Concrete storage adapter used by this key-value facade.
   final TAdapter adapter;

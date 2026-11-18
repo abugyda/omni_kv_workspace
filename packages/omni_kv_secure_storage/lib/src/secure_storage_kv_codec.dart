@@ -4,10 +4,11 @@ import 'package:omni_kv/omni_kv.dart';
 
 /// Key/value codec used by `SecureStorageKvAdapter`.
 final class SecureStorageKvCodec implements KvCodec {
-  const SecureStorageKvCodec({this.prefix});
+  const new({this.prefix});
 
   final String? prefix;
 
+  @override
   bool get isScoped => prefix != null && prefix!.isNotEmpty;
 
   @override

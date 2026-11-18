@@ -1,13 +1,13 @@
 import '../core/kv_converter.dart';
 
 sealed class EnumKvConverter<TEnum extends Enum> implements KvConverter<TEnum?, Object?> {
-  const factory EnumKvConverter.toName(List<TEnum> values) = _EnumNameKvConverter<TEnum>;
+  const factory toName(List<TEnum> values) = _EnumNameKvConverter<TEnum>;
 
-  const factory EnumKvConverter.toIndex(List<TEnum> values) = _EnumIndexKvConverter<TEnum>;
+  const factory toIndex(List<TEnum> values) = _EnumIndexKvConverter<TEnum>;
 }
 
 final class _EnumNameKvConverter<TEnum extends Enum> implements EnumKvConverter<TEnum> {
-  const _EnumNameKvConverter(this.values);
+  const new(this.values);
 
   final List<TEnum> values;
 
@@ -23,7 +23,7 @@ final class _EnumNameKvConverter<TEnum extends Enum> implements EnumKvConverter<
 }
 
 final class _EnumIndexKvConverter<TEnum extends Enum> implements EnumKvConverter<TEnum> {
-  const _EnumIndexKvConverter(this.values);
+  const new(this.values);
 
   final List<TEnum> values;
 

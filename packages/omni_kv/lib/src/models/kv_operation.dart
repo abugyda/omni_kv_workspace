@@ -3,7 +3,7 @@ import '../capabilities/batchable_capability.dart';
 /// A low-level storage command collected by the batch DSL and consumed by
 /// adapters that implement [BatchKvAdapter].
 sealed class KvOperation {
-  const KvOperation(this.key);
+  const new(this.key);
 
   /// Logical OmniKV key. Adapter codecs convert it to a backend storage key.
   final String key;
@@ -11,7 +11,7 @@ sealed class KvOperation {
 
 /// A command to write [value] to [key].
 final class WriteKvOperation extends KvOperation {
-  const WriteKvOperation(super.key, this.value);
+  const new(super.key, this.value);
 
   /// Encoded value ready for adapter-level storage handling.
   final Object? value;
@@ -19,5 +19,5 @@ final class WriteKvOperation extends KvOperation {
 
 /// A command to remove [key].
 final class RemoveKvOperation extends KvOperation {
-  const RemoveKvOperation(super.key);
+  const new(super.key);
 }

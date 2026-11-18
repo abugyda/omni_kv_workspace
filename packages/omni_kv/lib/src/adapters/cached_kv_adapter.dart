@@ -20,7 +20,7 @@ enum CachedKvWritePolicy {
 /// the primary cache first flush queued persistence work, preventing a pending
 /// remove/clear from rehydrating stale persistent data back into memory.
 final class CachedKvAdapter implements FullKvAdapter<CachedKvCapability> {
-  CachedKvAdapter({
+  new({
     required this.primary,
     required this.persistent,
     this.writePolicy = CachedKvWritePolicy.writeBehind,

@@ -4,13 +4,13 @@ import 'package:omni_kv/omni_kv.dart';
 import 'hive_ce_kv_codec.dart';
 
 final class HiveCeKvCapability implements FullKvCapability {
-  const HiveCeKvCapability();
+  const new();
 }
 
 final class HiveCeKvAdapter
     with SequentialKvBatchAdapter<HiveCeKvCapability>
     implements FullKvAdapter<HiveCeKvCapability> {
-  const HiveCeKvAdapter(
+  const new(
     this.box, {
     this.codec = const HiveCeKvCodec(),
   });

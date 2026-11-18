@@ -10,7 +10,7 @@ import 'composite_kv_adapters.dart';
 final class MemoryKvAdapter
     with SequentialKvBatchAdapter<MemoryKvCapability>
     implements FullKvAdapter<MemoryKvCapability> {
-  MemoryKvAdapter({
+  new({
     Map<String, Object?>? initialValues,
     this.codec = const MemoryKvCodec(),
   }) : _values = Map<String, Object?>.of(initialValues ?? const {});

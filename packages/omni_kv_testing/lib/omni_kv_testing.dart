@@ -2,10 +2,10 @@ import 'package:omni_kv/omni_kv.dart';
 import 'package:test/test.dart';
 
 class TestKey<T> extends KvKey<T> {
-  const TestKey(super.id, {required super.defaultValue, super.converter})
+  const new(super.id, {required super.defaultValue, super.converter})
     : super(namespace: 'test');
 
-  const TestKey.required(super.id, {super.converter}) : super.required(namespace: 'test');
+  const new required(super.id, {super.converter}) : super.required(namespace: 'test');
 
   static const userName = TestKey<String>('user_name', defaultValue: 'Anonymous');
   static const score = TestKey<int>.required('score');

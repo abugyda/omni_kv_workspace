@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'shared_preferences_kv_codec.dart';
 
 final class SharedPreferencesKvCapability implements ReadWriteClearBatchKvCapability {
-  const SharedPreferencesKvCapability();
+  const new();
 }
 
 /// OmniKV adapter backed by the modern asynchronous SharedPreferences API.
@@ -15,7 +15,7 @@ final class SharedPreferencesKvCapability implements ReadWriteClearBatchKvCapabi
 final class SharedPreferencesKvAdapter
     with SequentialKvBatchAdapter<SharedPreferencesKvCapability>
     implements ReadWriteClearBatchKvAdapter<SharedPreferencesKvCapability> {
-  const SharedPreferencesKvAdapter(
+  const new(
     this.preferences, {
     this.codec = const SharedPreferencesKvCodec(),
   });

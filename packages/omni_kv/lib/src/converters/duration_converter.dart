@@ -1,7 +1,7 @@
 import '../core/kv_converter.dart';
 
 final class DurationKvConverter implements KvConverter<Duration?, Object?> {
-  const DurationKvConverter.toMilliseconds();
+  const new toMilliseconds();
 
   @override
   int? encode(Duration? value) => value?.inMilliseconds;

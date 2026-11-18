@@ -44,7 +44,7 @@ final class KvOperationRecorder
         KvAdapter<KvOperationRecorderCapability>,
         WriteKvAdapter<KvOperationRecorderCapability>,
         RemoveKvAdapter<KvOperationRecorderCapability> {
-  KvOperationRecorder();
+  new();
 
   final List<KvOperation> _operations = [];
 
@@ -87,7 +87,7 @@ extension BatchKvOperations<TAdapter extends BatchKvAdapter<dynamic>>
 }
 
 final class _RecorderKvCodec implements KvCodec {
-  const _RecorderKvCodec();
+  const new();
 
   @override
   bool get isScoped => true;
@@ -96,7 +96,7 @@ final class _RecorderKvCodec implements KvCodec {
   String storageKey(String logicalKey) => logicalKey;
 
   @override
-  String logicalKey(Object? storageKey) => storageKey as String;
+  String logicalKey(Object? storageKey) => storageKey! as String;
 
   @override
   bool ownsKey(Object? storageKey) => true;

@@ -1,13 +1,13 @@
 import '../core/kv_converter.dart';
 
 sealed class DateTimeKvConverter implements KvConverter<DateTime?, Object?> {
-  const factory DateTimeKvConverter.toIsoString() = _DateTimeIsoStringConverter;
+  const factory toIsoString() = _DateTimeIsoStringConverter;
 
-  const factory DateTimeKvConverter.toMilliseconds() = _DateTimeMillisecondsKvConverter;
+  const factory toMilliseconds() = _DateTimeMillisecondsKvConverter;
 }
 
 final class _DateTimeIsoStringConverter implements DateTimeKvConverter {
-  const _DateTimeIsoStringConverter();
+  const new();
 
   @override
   String? encode(DateTime? value) => value?.toIso8601String();
@@ -22,7 +22,7 @@ final class _DateTimeIsoStringConverter implements DateTimeKvConverter {
 }
 
 final class _DateTimeMillisecondsKvConverter implements DateTimeKvConverter {
-  const _DateTimeMillisecondsKvConverter();
+  const new();
 
   @override
   int? encode(DateTime? value) => value?.millisecondsSinceEpoch;

@@ -3,7 +3,7 @@ import '../capabilities/watchable_capability.dart';
 /// Represents a change to a key-value entry, emitted by adapters that
 /// implement [WatchKvAdapter].
 sealed class KvChange<T> {
-  const KvChange({
+  const new({
     required this.key,
     required this.value,
     required this.previousValue,
@@ -16,7 +16,7 @@ sealed class KvChange<T> {
 
 /// Emitted when a value is written or updated.
 final class UpdateKvChange<T> extends KvChange<T> {
-  const UpdateKvChange({
+  const new({
     required super.key,
     required super.value,
     required super.previousValue,
@@ -25,7 +25,7 @@ final class UpdateKvChange<T> extends KvChange<T> {
 
 /// Emitted when a value is removed.
 final class RemoveKvChange<T> extends KvChange<T> {
-  const RemoveKvChange({
+  const new({
     required super.key,
     required super.previousValue,
   }) : super(value: null);

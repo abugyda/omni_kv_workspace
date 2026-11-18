@@ -33,7 +33,7 @@ void main() {
   final violations = <String>[];
 
   for (final path in trackedPaths) {
-    final normalized = path.replaceAll('\\', '/');
+    final normalized = path.replaceAll(r'\', '/');
     final segments = normalized.split('/');
     if (segments.any(_forbiddenDirectoryNames.contains) ||
         _forbiddenFileNames.contains(segments.last)) {

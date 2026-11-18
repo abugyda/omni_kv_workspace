@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:omni_kv/omni_kv.dart';
 
 final class FakeKvCapability implements FullKvCapability {
-  const FakeKvCapability();
+  const new();
 }
 
 class FakeKvAdapter implements FullKvAdapter<FakeKvCapability> {

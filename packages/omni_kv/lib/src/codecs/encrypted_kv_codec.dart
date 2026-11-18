@@ -13,7 +13,7 @@ import '../utilities/kv_exception.dart';
 /// unencrypted store. Corrupt data that already carries the OmniKV encrypted
 /// marker never falls back to plaintext.
 final class EncryptedKvCodec implements KvCodec {
-  const EncryptedKvCodec({
+  const new({
     required this.delegate,
     required this.onEncrypt,
     required this.onDecrypt,
@@ -93,7 +93,7 @@ final class EncryptedKvCodec implements KvCodec {
       return delegate.decode(value);
     }
 
-    throw SerializationKvException(
+    throw const SerializationKvException(
       'Expected an OmniKV encrypted value. Enable allowPlaintextFallback only '
       'while migrating legacy plaintext data.',
     );

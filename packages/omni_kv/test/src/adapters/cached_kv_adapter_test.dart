@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 final class _RecordingPersistentAdapter
     with SequentialKvBatchAdapter<ReadWriteClearBatchKvCapability>
     implements ReadWriteClearBatchKvAdapter<ReadWriteClearBatchKvCapability> {
-  _RecordingPersistentAdapter({this.delay = Duration.zero});
+  new({this.delay = Duration.zero});
 
   final Duration delay;
   final Map<String, Object?> values = <String, Object?>{};

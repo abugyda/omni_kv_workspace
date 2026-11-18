@@ -3,10 +3,10 @@ import 'package:test/test.dart';
 
 class Settings {
   // 1. Make this a required named parameter
-  Settings({required this.darkTheme});
+  new({required this.darkTheme});
 
   // 2. Update the factory
-  factory Settings.fromMap(Map<String, dynamic> map) =>
+  factory fromMap(Map<String, dynamic> map) =>
       Settings(darkTheme: map['darkTheme'] as bool);
 
   final bool darkTheme;

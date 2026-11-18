@@ -6,25 +6,24 @@ import '../core/kv_converter.dart';
 sealed class ModelKvConverter<T> implements KvConverter<T?, Object?> {
   /// Stores the class as a JSON encoded String.
   /// (Highly recommended for SharedPreferences and SecureStorage).
-  const factory ModelKvConverter.toJsonString({
+  const factory toJsonString({
     required Map<String, dynamic> Function(T model) toMap,
     required T Function(Map<String, dynamic> json) fromMap,
   }) = _ModelJsonStringConverter<T>;
 
   /// Stores the class as a raw Map.
   /// (Ideal for Hive and Memory adapters).
-  const factory ModelKvConverter.toMap({
+  const factory toMap({
     required Map<String, dynamic> Function(T model) toMap,
     required T Function(Map<String, dynamic> map) fromMap,
   }) = _ModelMapConverter<T>;
 }
 
 final class _ModelJsonStringConverter<T> implements ModelKvConverter<T> {
-  const _ModelJsonStringConverter({
-    required Map<String, dynamic> Function(T model) toMap,
-    required T Function(Map<String, dynamic> json) fromMap,
-  }) : _toMap = toMap,
-       _fromMap = fromMap;
+  const new({
+    required this._toMap,
+    required this._fromMap,
+  });
   final Map<String, dynamic> Function(T model) _toMap;
   final T Function(Map<String, dynamic> json) _fromMap;
 
@@ -43,11 +42,10 @@ final class _ModelJsonStringConverter<T> implements ModelKvConverter<T> {
 }
 
 final class _ModelMapConverter<T> implements ModelKvConverter<T> {
-  const _ModelMapConverter({
-    required Map<String, dynamic> Function(T model) toMap,
-    required T Function(Map<String, dynamic> map) fromMap,
-  }) : _toMap = toMap,
-       _fromMap = fromMap;
+  const new({
+    required this._toMap,
+    required this._fromMap,
+  });
   final Map<String, dynamic> Function(T model) _toMap;
   final T Function(Map<String, dynamic> map) _fromMap;
 

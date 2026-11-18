@@ -12,7 +12,7 @@ abstract interface class ReadWriteKvAdapter<TCapability extends ReadWriteKvCapab
     implements
         ReadKvAdapter<TCapability>,
         WriteKvAdapter<TCapability>,
-        RemoveKvAdapter<TCapability> {}
+        RemoveKvAdapter<TCapability>;
 
 /// Composite adapter contract for common persistent key-value stores.
 abstract interface class ReadWriteClearBatchKvAdapter<
@@ -22,11 +22,11 @@ abstract interface class ReadWriteClearBatchKvAdapter<
         ReadWriteKvAdapter<TCapability>,
         ClearKvAdapter<TCapability>,
         BatchKvAdapter<TCapability>,
-        ClosableKvAdapter<TCapability> {}
+        ClosableKvAdapter<TCapability>;
 
 /// Composite adapter contract for full local/reactive key-value stores.
 abstract interface class FullKvAdapter<TCapability extends FullKvCapability>
     implements
         ReadWriteClearBatchKvAdapter<TCapability>,
         WatchKvAdapter<TCapability>,
-        NamespaceWatchKvAdapter<TCapability> {}
+        NamespaceWatchKvAdapter<TCapability>;

@@ -3,10 +3,10 @@ import 'package:omni_kv/omni_kv.dart';
 import '../models/user_profile.dart';
 
 final class AuthKey<T> extends KvKey<T> {
-  const AuthKey(super.id, {required super.defaultValue, super.converter})
+  const new(super.id, {required super.defaultValue, super.converter})
     : super(namespace: 'auth');
 
-  const AuthKey.required(super.id, {super.converter}) : super.required(namespace: 'auth');
+  const new required(super.id, {super.converter}) : super.required(namespace: 'auth');
 
   static const token = AuthKey<String?>('token', defaultValue: null);
 

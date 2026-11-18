@@ -3,9 +3,9 @@ import 'package:omni_kv/omni_kv.dart';
 import '../models/app_theme.dart';
 
 final class AppKey<T> extends KvKey<T> {
-  const AppKey(super.id, {required super.defaultValue, super.converter}) : super(namespace: 'app');
+  const new(super.id, {required super.defaultValue, super.converter}) : super(namespace: 'app');
 
-  const AppKey.builder(super.id, {required super.defaultBuilder, super.converter})
+  const new builder(super.id, {required super.defaultBuilder, super.converter})
     : super.builder(namespace: 'app');
 
   static const theme = AppKey<AppTheme>(

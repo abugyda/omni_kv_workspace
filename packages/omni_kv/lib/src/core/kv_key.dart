@@ -7,16 +7,15 @@ import 'kv_converter.dart';
 /// removes the key. A missing nullable key may still resolve to a `null`
 /// default when `T` itself is nullable.
 class KvKey<T> {
-  const KvKey(
+  const new(
     this.id, {
-    required T defaultValue,
+    required T this.defaultValue,
     this.namespace,
     this.converter,
-  }) : defaultValue = defaultValue,
-       defaultBuilder = null,
+  }) : defaultBuilder = null,
        hasDefaultValue = true;
 
-  const KvKey.builder(
+  const new builder(
     this.id, {
     required this.defaultBuilder,
     this.namespace,
@@ -24,7 +23,7 @@ class KvKey<T> {
   }) : defaultValue = null,
        hasDefaultValue = true;
 
-  const KvKey.required(
+  const new required(
     this.id, {
     this.namespace,
     this.converter,

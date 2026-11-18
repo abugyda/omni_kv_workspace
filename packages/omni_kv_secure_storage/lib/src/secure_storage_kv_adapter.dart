@@ -4,13 +4,13 @@ import 'package:omni_kv/omni_kv.dart';
 import 'secure_storage_kv_codec.dart';
 
 final class SecureStorageKvCapability implements ReadWriteClearBatchKvCapability {
-  const SecureStorageKvCapability();
+  const new();
 }
 
 final class SecureStorageKvAdapter
     with SequentialKvBatchAdapter<SecureStorageKvCapability>
     implements ReadWriteClearBatchKvAdapter<SecureStorageKvCapability> {
-  const SecureStorageKvAdapter(
+  const new(
     this.storage, {
     this.codec = const SecureStorageKvCodec(),
   });

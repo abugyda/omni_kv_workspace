@@ -19,7 +19,6 @@ Future<void> main() async {
       prefs,
       codec: const SharedPreferencesKvCodec(prefix: 'ui_app.'),
     ),
-    writePolicy: CachedKvWritePolicy.writeBehind,
     onWriteBehindError: (error, stackTrace) => Print.step('Write-behind error: $error'),
   );
   final kv = KeyValue(LoggingKvAdapter(cached, logger: Print.step));

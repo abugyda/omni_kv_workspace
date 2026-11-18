@@ -1,7 +1,7 @@
 class UserProfile {
-  const UserProfile({required this.id, required this.role, required this.email});
+  const new({required this.id, required this.role, required this.email});
 
-  factory UserProfile.fromJson(Map<String, dynamic> json) => UserProfile(
+  factory fromJson(Map<String, dynamic> json) => UserProfile(
     id: json['id'] as String,
     role: json['role'] as String,
     email: json['email'] as String,

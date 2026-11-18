@@ -11,8 +11,8 @@ void main() {
     late EncryptedKvCodec codec;
 
     setUp(() {
-      codec = EncryptedKvCodec(
-        delegate: const MemoryKvCodec(),
+      codec = const EncryptedKvCodec(
+        delegate: MemoryKvCodec(),
         onEncrypt: _encrypt,
         onDecrypt: _decrypt,
       );
@@ -36,8 +36,8 @@ void main() {
     test('plaintext fallback must be explicitly enabled', () {
       expect(() => codec.decode(42), throwsA(isA<SerializationKvException>()));
 
-      final migrationCodec = EncryptedKvCodec(
-        delegate: const MemoryKvCodec(),
+      const migrationCodec = EncryptedKvCodec(
+        delegate: MemoryKvCodec(),
         onEncrypt: _encrypt,
         onDecrypt: _decrypt,
         allowPlaintextFallback: true,
@@ -46,8 +46,8 @@ void main() {
     });
 
     test('corrupt marked ciphertext never falls back to plaintext', () {
-      final migrationCodec = EncryptedKvCodec(
-        delegate: const MemoryKvCodec(),
+      const migrationCodec = EncryptedKvCodec(
+        delegate: MemoryKvCodec(),
         onEncrypt: _encrypt,
         onDecrypt: _decrypt,
         allowPlaintextFallback: true,

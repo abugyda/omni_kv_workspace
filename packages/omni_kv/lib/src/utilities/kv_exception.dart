@@ -1,5 +1,5 @@
 sealed class KvException implements Exception {
-  const KvException(
+  const new(
     this.message, {
     this.cause,
   });
@@ -19,14 +19,14 @@ sealed class KvException implements Exception {
 }
 
 final class MissingValueKvException extends KvException {
-  const MissingValueKvException(String key) : super('No value found for key "$key".');
+  const new(String key) : super('No value found for key "$key".');
 
   @override
   String get name => 'MissingValueKvException';
 }
 
 final class TypeKvException extends KvException {
-  const TypeKvException(
+  const new(
     super.message, {
     super.cause,
   });
@@ -36,7 +36,7 @@ final class TypeKvException extends KvException {
 }
 
 final class SerializationKvException extends KvException {
-  const SerializationKvException(
+  const new(
     super.message, {
     super.cause,
   });
@@ -46,7 +46,7 @@ final class SerializationKvException extends KvException {
 }
 
 final class UnsupportedValueKvException extends KvException {
-  const UnsupportedValueKvException(
+  const new(
     super.message, {
     super.cause,
   });
@@ -57,14 +57,14 @@ final class UnsupportedValueKvException extends KvException {
 
 
 final class UnsafeClearKvException extends KvException {
-  const UnsafeClearKvException(super.message, {super.cause});
+  const new(super.message, {super.cause});
 
   @override
   String get name => 'UnsafeClearKvException';
 }
 
 final class WriteBehindKvException extends KvException {
-  const WriteBehindKvException(super.message, {super.cause});
+  const new(super.message, {super.cause});
 
   @override
   String get name => 'WriteBehindKvException';

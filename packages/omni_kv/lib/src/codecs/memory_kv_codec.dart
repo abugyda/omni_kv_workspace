@@ -2,10 +2,11 @@ import '../core/kv_codec.dart';
 
 /// Key/value codec used by `MemoryKvAdapter`.
 final class MemoryKvCodec implements KvCodec {
-  const MemoryKvCodec({this.prefix});
+  const new({this.prefix});
 
   final String? prefix;
 
+  @override
   bool get isScoped => prefix != null && prefix!.isNotEmpty;
 
   @override

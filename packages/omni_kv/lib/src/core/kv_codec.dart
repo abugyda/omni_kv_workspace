@@ -4,7 +4,7 @@
 /// core package owns the shape so adapter behavior stays consistent while
 /// concrete codecs remain close to their storage backend.
 abstract interface class KvCodec {
-  const KvCodec();
+  const new();
 
   /// Whether this codec is scoped to a specific prefix/keyspace.
   ///

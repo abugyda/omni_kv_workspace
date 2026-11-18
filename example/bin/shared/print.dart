@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 final class Print {
-  const Print._();
+  const new _();
 
   static void title(String value) {
     stdout

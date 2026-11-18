@@ -1,11 +1,11 @@
 import '../core/kv_converter.dart';
 
 sealed class UriKvConverter implements KvConverter<Uri?, Object?> {
-  const factory UriKvConverter.toString() = _UriStringConverter;
+  const factory toString() = _UriStringConverter;
 }
 
 final class _UriStringConverter implements UriKvConverter {
-  const _UriStringConverter();
+  const new();
 
   @override
   String? encode(Uri? value) => value?.toString();

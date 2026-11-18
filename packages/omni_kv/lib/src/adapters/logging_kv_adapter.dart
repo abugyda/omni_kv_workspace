@@ -6,7 +6,7 @@ import 'composite_kv_adapters.dart';
 
 /// A decorator that wraps a full adapter and logs its operations.
 final class LoggingKvAdapter implements FullKvAdapter<LoggingKvCapability> {
-  const LoggingKvAdapter(
+  const new(
     this.delegate, {
     this.logger = print,
   });

@@ -1,7 +1,7 @@
 import '../core/kv_converter.dart';
 
 final class BigIntKvConverter implements KvConverter<BigInt?, Object?> {
-  const BigIntKvConverter.toString();
+  const new toString();
 
   @override
   String? encode(BigInt? value) => value?.toString();

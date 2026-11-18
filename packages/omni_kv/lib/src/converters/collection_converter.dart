@@ -2,7 +2,7 @@ import '../core/kv_converter.dart';
 
 /// Converts a List of items, applying the [elementConverter] to each item.
 final class ListKvConverter<T> implements KvConverter<List<T>?, Object?> {
-  const ListKvConverter(this.elementConverter);
+  const new(this.elementConverter);
 
   final KvConverter<T?, Object?> elementConverter;
 
@@ -22,7 +22,7 @@ final class ListKvConverter<T> implements KvConverter<List<T>?, Object?> {
 
 /// Converts a Set of items, safely storing them as a List in the database.
 final class SetKvConverter<T> implements KvConverter<Set<T>?, Object?> {
-  const SetKvConverter(this.elementConverter);
+  const new(this.elementConverter);
 
   final KvConverter<T?, Object?> elementConverter;
 

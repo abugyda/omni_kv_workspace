@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:omni_kv/omni_kv.dart';
 import 'package:omni_kv_shared_preferences/omni_kv_shared_preferences.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -22,7 +22,7 @@ void main() async {
 }
 
 class OmniKvApp extends StatelessWidget {
-  const OmniKvApp({super.key, required this.kv});
+  const new({super.key, required this.kv});
   final KeyValue<CachedKvAdapter> kv;
 
   @override

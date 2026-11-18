@@ -2,10 +2,11 @@ import 'package:omni_kv/omni_kv.dart';
 
 /// Key/value codec used by `SharedPreferencesKvAdapter`.
 final class SharedPreferencesKvCodec implements KvCodec {
-  const SharedPreferencesKvCodec({this.prefix});
+  const new({this.prefix});
 
   final String? prefix;
 
+  @override
   bool get isScoped => prefix != null && prefix!.isNotEmpty;
 
   @override
