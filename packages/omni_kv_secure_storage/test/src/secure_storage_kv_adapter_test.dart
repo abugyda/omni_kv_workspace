@@ -32,5 +32,15 @@ void main() {
       await kv.test(.metadata).write({'role': 'admin'});
       expect((await kv.test(.metadata).read())['role'], 'admin');
     });
+
+    test('typed lists survive the JSON round trip', () async {
+      await kv.test(.listVal).write(<String>['a', 'b']);
+      await kv.test(.tags).write(<String>[]);
+
+      final list = await kv.test(.listVal).read();
+      expect(list, isA<List<String>>());
+      expect(list, <String>['a', 'b']);
+      expect(await kv.test(.tags).read(), isA<List<String>>());
+    });
   });
 }

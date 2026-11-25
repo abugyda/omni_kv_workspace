@@ -36,7 +36,7 @@ final class _EnumIndexKvConverter<TEnum extends Enum> implements EnumKvConverter
     final index = switch (value) {
       final int integer => integer,
       final String string => int.parse(string),
-      _ => throw FormatException('Expected enum index, got $value'),
+      _ => throw FormatException('Expected enum index, got ${value.runtimeType}'),
     };
     return values[index];
   }

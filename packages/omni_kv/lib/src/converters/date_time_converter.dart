@@ -17,7 +17,7 @@ final class _DateTimeIsoStringConverter implements DateTimeKvConverter {
     null => null,
     final DateTime dateTime => dateTime,
     final String string => DateTime.parse(string),
-    _ => throw FormatException('Expected ISO-8601 DateTime string, got $value'),
+    _ => throw FormatException('Expected ISO-8601 DateTime string, got ${value.runtimeType}'),
   };
 }
 
@@ -34,6 +34,6 @@ final class _DateTimeMillisecondsKvConverter implements DateTimeKvConverter {
     final int milliseconds => DateTime.fromMillisecondsSinceEpoch(milliseconds),
     final num milliseconds => DateTime.fromMillisecondsSinceEpoch(milliseconds.toInt()),
     final String string => DateTime.fromMillisecondsSinceEpoch(int.parse(string)),
-    _ => throw FormatException('Expected DateTime milliseconds, got $value'),
+    _ => throw FormatException('Expected DateTime milliseconds, got ${value.runtimeType}'),
   };
 }

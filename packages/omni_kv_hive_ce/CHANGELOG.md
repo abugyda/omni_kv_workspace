@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fixed `Map<String, dynamic>` values (including nested maps) coming back as `Map<dynamic, dynamic>` after a box is reopened, which made un-converted map keys throw `TypeKvException` on the next app launch.
+
 ## 0.2.0
 
 - Updated to the `KeyValue<TAdapter>` / `...Operations` OmniKV API.

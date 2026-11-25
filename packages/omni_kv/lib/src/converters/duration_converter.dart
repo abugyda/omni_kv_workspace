@@ -12,6 +12,6 @@ final class DurationKvConverter implements KvConverter<Duration?, Object?> {
     final int milliseconds => Duration(milliseconds: milliseconds),
     final num milliseconds => Duration(milliseconds: milliseconds.toInt()),
     final String string => Duration(milliseconds: int.parse(string)),
-    _ => throw FormatException('Expected duration milliseconds, got $value'),
+    _ => throw FormatException('Expected duration milliseconds, got ${value.runtimeType}'),
   };
 }

@@ -19,7 +19,6 @@ final class MemoryKvAdapter
   final KvCodec codec;
   final Map<String, Object?> _values;
 
-  final Map<String, StreamController<KvChange<Object?>>> _controllers = {};
   final StreamController<KvChange<Object?>> _globalController = StreamController.broadcast();
   var _closed = false;
 
@@ -50,7 +49,6 @@ final class MemoryKvAdapter
     final encoded = codec.encode(value);
     _values[storageKey] = encoded;
     _emit(
-      storageKey,
       UpdateKvChange<Object?>(
         key: key,
         value: codec.decode(encoded),
@@ -67,7 +65,6 @@ final class MemoryKvAdapter
 
     final previous = _values.remove(storageKey);
     _emit(
-      storageKey,
       RemoveKvChange<Object?>(
         key: key,
         previousValue: previous == null ? null : codec.decode(previous),
@@ -88,7 +85,10 @@ final class MemoryKvAdapter
   @override
   Stream<KvChange<Object?>> watch(String key) {
     _ensureOpen();
-    return _controllerFor(codec.storageKey(key)).stream;
+    // Derived from the shared broadcast controller. A per-key controller that
+    // was closed when its last listener cancelled left every stream already
+    // handed out for that key permanently done.
+    return _globalController.stream.where((change) => change.key == key);
   }
 
   @override
@@ -102,37 +102,10 @@ final class MemoryKvAdapter
   Future<void> close() async {
     if (_closed) return;
     _closed = true;
-    for (final controller in _controllers.values.toList(growable: false)) {
-      await controller.close();
-    }
-    _controllers.clear();
     await _globalController.close();
   }
 
-  StreamController<KvChange<Object?>> _controllerFor(String storageKey) {
-    if (_controllers.containsKey(storageKey)) {
-      return _controllers[storageKey]!;
-    }
-
-    late final StreamController<KvChange<Object?>> controller;
-    controller = StreamController<KvChange<Object?>>.broadcast(
-      onCancel: () async {
-        if (!controller.hasListener) {
-          await controller.close();
-          _controllers.remove(storageKey);
-        }
-      },
-    );
-
-    _controllers[storageKey] = controller;
-    return controller;
-  }
-
-  void _emit(String storageKey, KvChange<Object?> change) {
-    final controller = _controllers[storageKey];
-    if (controller != null && !controller.isClosed) {
-      controller.add(change);
-    }
+  void _emit(KvChange<Object?> change) {
     if (!_globalController.isClosed) {
       _globalController.add(change);
     }

@@ -5,14 +5,27 @@ import '../models/kv_operation.dart';
 import 'composite_kv_adapters.dart';
 
 /// A decorator that wraps a full adapter and logs its operations.
+///
+/// Keys and operations are always logged. Stored values are redacted unless
+/// [logValues] is enabled, because the wrapped adapter may hold tokens or
+/// other secrets and the default [logger] is `print`.
 final class LoggingKvAdapter implements FullKvAdapter<LoggingKvCapability> {
   const new(
     this.delegate, {
     this.logger = print,
+    this.logValues = false,
   });
 
   final FullKvAdapter<dynamic> delegate;
   final void Function(String message) logger;
+
+  /// Whether stored values are written to [logger] verbatim.
+  final bool logValues;
+
+  String _describe(Object? value) {
+    if (value == null) return 'null';
+    return logValues ? '$value' : '<redacted>';
+  }
 
   @override
   KvCodec get codec => delegate.codec;
@@ -20,7 +33,7 @@ final class LoggingKvAdapter implements FullKvAdapter<LoggingKvCapability> {
   @override
   Future<Object?> read(String key) async {
     final value = await delegate.read(key);
-    logger('OmniKV [READ] $key -> $value');
+    logger('OmniKV [READ] $key -> ${_describe(value)}');
     return value;
   }
 
@@ -33,7 +46,7 @@ final class LoggingKvAdapter implements FullKvAdapter<LoggingKvCapability> {
 
   @override
   Future<void> write(String key, Object? value) async {
-    logger('OmniKV [WRITE] $key -> $value');
+    logger('OmniKV [WRITE] $key -> ${_describe(value)}');
     await delegate.write(key, value);
   }
 

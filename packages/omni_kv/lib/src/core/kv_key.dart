@@ -65,7 +65,7 @@ class KvKey<T> {
 
     try {
       final converter = this.converter;
-      return converter == null ? value as T : converter.decode(value) as T;
+      return converter == null ? _restoreCollectionType(value) : converter.decode(value) as T;
     } on KvException {
       rethrow;
     } on Object catch (error, stackTrace) {
@@ -77,6 +77,43 @@ class KvKey<T> {
         stackTrace,
       );
     }
+  }
+
+  /// Casts a stored [value] to [T], rebuilding collection element types that
+  /// the storage backend did not preserve.
+  ///
+  /// JSON and platform channels hand back `List<dynamic>` and
+  /// `Map<String, dynamic>`, and Hive returns `Map<dynamic, dynamic>` once a
+  /// box has been reopened. A `KvKey<List<String>>` therefore wrote
+  /// successfully and then failed its read cast. More general targets are
+  /// tested first because `List<String>` is also a `List<Object>`.
+  T _restoreCollectionType(Object? value) {
+    if (value is T) return value;
+
+    if (value is List) {
+      if (<Object>[] is T) return List<Object>.from(value) as T;
+      if (<String>[] is T) return List<String>.from(value) as T;
+      if (<num>[] is T) return List<num>.from(value) as T;
+      if (<int>[] is T) return List<int>.from(value) as T;
+      if (<double>[] is T) {
+        return <double>[for (final item in value) (item as num).toDouble()] as T;
+      }
+      if (<bool>[] is T) return List<bool>.from(value) as T;
+    } else if (value is Map) {
+      if (<String, dynamic>{} is T) return Map<String, dynamic>.from(value) as T;
+      if (<String, Object>{} is T) return Map<String, Object>.from(value) as T;
+      if (<String, String>{} is T) return Map<String, String>.from(value) as T;
+      if (<String, num>{} is T) return Map<String, num>.from(value) as T;
+      if (<String, int>{} is T) return Map<String, int>.from(value) as T;
+      if (<String, double>{} is T) {
+        return <String, double>{
+          for (final entry in value.entries) entry.key as String: (entry.value as num).toDouble(),
+        } as T;
+      }
+      if (<String, bool>{} is T) return Map<String, bool>.from(value) as T;
+    }
+
+    return value as T;
   }
 
   @override

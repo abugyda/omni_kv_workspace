@@ -53,6 +53,12 @@ final class SharedPreferencesKvCodec implements KvCodec {
     };
   }
 
+  /// String lists are the only collection SharedPreferences stores, but only
+  /// the Android implementation returns them typed from `getAll`; the others
+  /// return `List<Object?>`.
   @override
-  Object? decode(Object? value) => value;
+  Object? decode(Object? value) {
+    if (value is List && value is! List<String>) return List<String>.from(value);
+    return value;
+  }
 }

@@ -1,3 +1,7 @@
+## Unreleased
+
+- Fixed `List<String>` values failing to read on Windows, Linux, iOS and macOS, where the platform returns string lists as `List<Object?>`.
+
 ## 0.2.0
 
 - Migrated the adapter from legacy `SharedPreferences` to `SharedPreferencesAsync`.

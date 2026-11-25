@@ -1,3 +1,4 @@
+import '../capabilities/clearable_capability.dart';
 import '../core/kv_capability.dart';
 import '../core/kv_codec.dart';
 import '../models/kv_change.dart';
@@ -76,6 +77,16 @@ final class CachedKvAdapter implements FullKvAdapter<CachedKvCapability> {
 
   @override
   Future<void> clear({bool allowUnscoped = false}) async {
+    // Refuse before touching the primary cache. With write-behind the
+    // persistent clear runs later, so its refusal would otherwise leave the
+    // cache emptied, report success, and let the next read rehydrate the
+    // values that were supposedly cleared.
+    ensureScopedClearAllowed(
+      isScoped: persistent.codec.isScoped,
+      allowUnscoped: allowUnscoped,
+      adapterName: 'CachedKvAdapter',
+    );
+
     await primary.clear(allowUnscoped: allowUnscoped);
     await _persist(
       () => persistent.clear(allowUnscoped: allowUnscoped),
@@ -117,9 +128,17 @@ final class CachedKvAdapter implements FullKvAdapter<CachedKvCapability> {
 
   @override
   Future<void> close() async {
-    await flush();
-    await primary.close();
-    await persistent.close();
+    // A pending write-behind failure is still reported, but it must not leave
+    // either adapter open.
+    try {
+      await flush();
+    } finally {
+      try {
+        await primary.close();
+      } finally {
+        await persistent.close();
+      }
+    }
   }
 
   Future<void> _flushBeforePersistentFallback() async {

@@ -66,6 +66,40 @@ void main() {
       await expectation;
     });
 
+    test('structured values keep their types after the box is reopened', () async {
+      await kv.test(.mapVal).write(<String, dynamic>{
+        'role': 'admin',
+        'address': <String, dynamic>{'city': 'Addis Ababa'},
+        'history': <dynamic>[
+          <String, dynamic>{'step': 1},
+        ],
+      });
+      await kv.test(.listVal).write(<String>['a', 'b']);
+
+      await box.close();
+      box = await Hive.openBox<Object?>('test_box');
+      kv = KeyValue(HiveCeKvAdapter(box));
+
+      final restored = await kv.test(.mapVal).read();
+      expect(restored['role'], 'admin');
+      expect(restored['address'], isA<Map<String, dynamic>>());
+      expect((restored['history'] as List<dynamic>).single, isA<Map<String, dynamic>>());
+      expect(await kv.test(.listVal).read(), <String>['a', 'b']);
+    });
+
+    test('decode leaves already typed values and non-string-keyed maps alone', () {
+      const codec = HiveCeKvCodec();
+      final typed = <String, dynamic>{
+        'tags': <String>['a'],
+        'nested': <String, dynamic>{'n': 1},
+      };
+      final intKeyed = <dynamic, dynamic>{1: 'one'};
+
+      expect(codec.decode(typed), same(typed));
+      expect(codec.decode(intKeyed), same(intKeyed));
+      expect(codec.decode(<dynamic, dynamic>{}), isA<Map<String, dynamic>>());
+    });
+
     test('scoped watchAll ignores keys outside the codec scope', () async {
       final scoped = HiveCeKvAdapter(
         box,

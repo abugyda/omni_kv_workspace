@@ -14,7 +14,11 @@ sealed class KvException implements Exception {
   String toString() {
     final cause = this.cause;
     if (cause == null) return '$name: $message';
-    return '$name: $message\nCaused by: $cause';
+    // `FormatException.toString()` appends the text it failed to parse, which
+    // here is the stored (possibly secret) value. Keep that out of logs; the
+    // full exception stays available through [cause].
+    final description = cause is FormatException ? 'FormatException: ${cause.message}' : '$cause';
+    return '$name: $message\nCaused by: $description';
   }
 }
 

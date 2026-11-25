@@ -19,7 +19,11 @@ extension ReadKvOperations<TAdapter extends ReadKvAdapter<dynamic>>
     final logicalKey = key.name;
     final hasValue = await adapter.contains(logicalKey);
     final raw = hasValue ? await adapter.read(logicalKey) : null;
-    return key.decode(raw, isPresent: hasValue);
+    // `contains` and `read` are two calls. A null read for a key that was
+    // present a moment ago is a concurrent removal unless the key is still
+    // there, which remains an adapter/codec contract violation.
+    final isPresent = hasValue && (raw != null || await adapter.contains(logicalKey));
+    return key.decode(raw, isPresent: isPresent);
   }
 
   Future<T> get<T>(KvKey<T> key) => read(key);

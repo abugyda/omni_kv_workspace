@@ -21,13 +21,13 @@ final class JsonKvConverter<T> implements KvConverter<T?, Object?> {
         final Map<dynamic, dynamic> map => map.cast<String, Object?>(),
         final String string =>
           (jsonDecode(string) as Map<dynamic, dynamic>).cast<String, Object?>(),
-        _ => throw FormatException('Expected JSON object, got $value'),
+        _ => throw FormatException('Expected JSON object, got ${value.runtimeType}'),
       },
 
       _JsonKind.list => switch (value) {
         final List<dynamic> list => list.cast<Object?>(),
         final String string => (jsonDecode(string) as List<dynamic>).cast<Object?>(),
-        _ => throw FormatException('Expected JSON list, got $value'),
+        _ => throw FormatException('Expected JSON list, got ${value.runtimeType}'),
       },
     };
 
